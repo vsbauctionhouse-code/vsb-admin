@@ -1,0 +1,70 @@
+:root {
+  --primary-color: #040404;
+}
+.ant-select-selection-item {
+  color: #2563eb !important;
+  -webkit-text-fill-color: #2563eb !important;
+  opacity: 1 !important;
+}
+
+.ant-select-selector,
+.ant-select-selection-placeholder {
+  color: #2563eb !important;
+  -webkit-text-fill-color: #2563eb !important;
+  opacity: 1 !important;
+}
+
+.ck-editor .ck-rounded-corners {
+  border-radius: 0 0 8px 8px !important;
+}
+
+.ck-sticky-panel__content {
+  border-radius: 8px 8px 0 0 !important;
+}
+
+.ck .ck-content {
+  min-height: 160px !important;
+  background-color: #eee !important;
+}
+
+.ant-pagination-item-active {
+  border-radius: 100% !important;
+}
+
+.ant-image-preview-fade-leave,
+.ant-image-preview-fade-leave-active {
+  pointer-events: none !important;
+}
+
+.loaderContainer {
+  width: 100%;
+  min-height: 40vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ant-descriptions-item-label {
+  background: #f5f5f5 !important;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--primary-color);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
