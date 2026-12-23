@@ -19,6 +19,7 @@ axiosInstance.postWithBody = (url, body, config = {}) => {
     },
   });
 };
+
 axiosInstance.deleteWithBody = (url, body, config = {}) => {
   return axiosInstance.request({
     method: "DELETE",

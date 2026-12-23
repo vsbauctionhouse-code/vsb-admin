@@ -3,6 +3,15 @@ import React, { createContext, useState, useContext, ReactNode } from "react";
 
 const AuthContext = createContext();
 
+// Returns null instead of crashing when the stored value is not valid JSON
+const readStoredJson = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || null;
+  } catch {
+    return null;
+  }
+};
+
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
@@ -13,13 +22,9 @@ export const useAuth = () => {
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("token") || null);
-  const [user, setUser] = useState(
-    JSON.parse(localStorage.getItem("user")) || null,
-  );
+  const [user, setUser] = useState(readStoredJson("user"));
 
-  const [fcmToken, setFcmToken] = useState(
-    JSON.parse(localStorage.getItem("fcmToken")) || null,
-  );
+  const [fcmToken, setFcmToken] = useState(readStoredJson("fcmToken"));
 
   const getFcmToken = (newToken) => {
     setFcmToken(newToken);
