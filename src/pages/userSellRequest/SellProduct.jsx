@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Button, Dropdown, Image, Input, Space, Tag, Tooltip } from "antd";
 import PageBreadcrumb from "../../components/common/PageBreadCrumb";
 import { useDispatch, useSelector } from "react-redux";
-import { EllipsisVertical, Search, Trash } from "lucide-react";
+import { Check, EllipsisVertical, Search, Trash, X } from "lucide-react";
 import DefaultImage from "../../assets/png/defaut-image.webp";
 import Tables from "../../components/ui/tables/Tables";
 import { useNavigate } from "react-router";
@@ -13,11 +13,16 @@ import {
   setSearchParams,
 } from "../../feature/buyProduct/SellProductSlice";
 import ConfirmModal from "../../components/common/ConfirmModal";
+import {
+  SellRequestStatusModal,
+  SellRequestTag,
+} from "../../components/common/SellRequestStatus";
 
 const SellProduct = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [value, setValue] = useState("");
+  const [statusRequest, setStatusRequest] = useState(null);
   const {
     sellProductList,
     isLoading,
@@ -115,13 +120,38 @@ const SellProduct = () => {
     },
 
     {
+      title: "Request",
+      dataIndex: "requestStatus",
+      key: "requestStatus",
+      render: (_, { requestStatus, adminMessage }) => (
+        <SellRequestTag
+          requestStatus={requestStatus}
+          adminMessage={adminMessage}
+        />
+      ),
+    },
+    {
       title: "Action",
       ellipsis: true,
       key: "action",
-      render: (_, { _id }) => (
+      render: (_, { _id, requestStatus }) => (
         <Dropdown
           menu={{
             items: [
+              {
+                key: "approve",
+                disabled: requestStatus === "Approved",
+                label: "Approve",
+                icon: <Check size={16} />,
+                onClick: () => setStatusRequest({ id: _id, status: "Approved" }),
+              },
+              {
+                key: "reject",
+                disabled: requestStatus === "Rejected",
+                label: "Reject",
+                icon: <X size={16} />,
+                onClick: () => setStatusRequest({ id: _id, status: "Rejected" }),
+              },
               {
                 key: "1",
                 label: (
@@ -194,6 +224,16 @@ const SellProduct = () => {
       <div className="page_content">
         <Tables {...props} />
       </div>
+
+      {statusRequest && (
+        <SellRequestStatusModal
+          request={statusRequest}
+          onClose={() => setStatusRequest(null)}
+          onUpdated={() =>
+            dispatch(getSellProduct({ limit, current, searchParams }))
+          }
+        />
+      )}
     </section>
   );
 };

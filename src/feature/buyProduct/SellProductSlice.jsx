@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import {      deleteSellRequestPermanent,  fetchuserSellUrl,  } from "../../service/api";
+import {  changeSellRequestStatus,  deleteSellRequestPermanent,  fetchuserSellUrl,  } from "../../service/api";
 import _ from "lodash";
 
 export const getSellProduct = createAsyncThunk(
@@ -22,6 +22,19 @@ export const deleteSellRequest = createAsyncThunk(
     async (id, { rejectWithValue }) => {
         try {
             const response = await deleteSellRequestPermanent(id);
+            return response.data;
+        } catch (err) {
+            return rejectWithValue(err.response?.data || err.message);
+        }
+    }
+);
+
+// Approve or reject, used by both the sell and the private sell pages
+export const updateSellRequestStatus = createAsyncThunk(
+    'sellProduct/updateStatus',
+    async (body, { rejectWithValue }) => {
+        try {
+            const response = await changeSellRequestStatus(body);
             return response.data;
         } catch (err) {
             return rejectWithValue(err.response?.data || err.message);

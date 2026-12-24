@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, Dropdown, Image, Input, Space, Tag, Tooltip } from "antd";
-import { EllipsisVertical, Search, Trash } from "lucide-react";
+import { Check, EllipsisVertical, Search, Trash, X } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import PageBreadcrumb from "../../components/common/PageBreadCrumb";
 import Tables from "../../components/ui/tables/Tables";
@@ -12,10 +12,15 @@ import {
   setPrivateSellSearchParams,
 } from "../../feature/buyProduct/PrivateSellSlice";
 import ConfirmModal from "../../components/common/ConfirmModal";
+import {
+  SellRequestStatusModal,
+  SellRequestTag,
+} from "../../components/common/SellRequestStatus";
 
 const PrivateSellProduct = () => {
   const dispatch = useDispatch();
   const [searchValue, setSearchValue] = useState("");
+  const [statusRequest, setStatusRequest] = useState(null);
   const { list, isLoading, error, limit, totalPage, current, searchParams } =
     useSelector((state) => state.privateSellRequests);
 
@@ -140,12 +145,37 @@ const PrivateSellProduct = () => {
       ),
     },
     {
+      title: "Request",
+      dataIndex: "requestStatus",
+      key: "requestStatus",
+      render: (_, { requestStatus, adminMessage }) => (
+        <SellRequestTag
+          requestStatus={requestStatus}
+          adminMessage={adminMessage}
+        />
+      ),
+    },
+    {
       title: "Action",
       key: "action",
-      render: (_, { _id }) => (
+      render: (_, { _id, requestStatus }) => (
         <Dropdown
           menu={{
             items: [
+              {
+                key: "approve",
+                disabled: requestStatus === "Approved",
+                label: "Approve",
+                icon: <Check size={16} />,
+                onClick: () => setStatusRequest({ id: _id, status: "Approved" }),
+              },
+              {
+                key: "reject",
+                disabled: requestStatus === "Rejected",
+                label: "Reject",
+                icon: <X size={16} />,
+                onClick: () => setStatusRequest({ id: _id, status: "Rejected" }),
+              },
               {
                 key: "delete",
                 label: (
@@ -192,6 +222,16 @@ const PrivateSellProduct = () => {
           isLoading={isLoading}
         />
       </div>
+
+      {statusRequest && (
+        <SellRequestStatusModal
+          request={statusRequest}
+          onClose={() => setStatusRequest(null)}
+          onUpdated={() =>
+            dispatch(getPrivateSellRequests({ limit, current, searchParams }))
+          }
+        />
+      )}
     </section>
   );
 };

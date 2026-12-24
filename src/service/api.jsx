@@ -92,6 +92,7 @@ export const apiRoute = {
   userSellUrl: {
     getUserSellProduct: "/user-selling-products",
     deleteRequestPermanent: "/delete-request",
+    updateRequestStatus: "/sell-request-status",
   },
   privateSellUrl: {
     getPrivateSellRequests: "/private-selling",
@@ -323,6 +324,8 @@ export const deletePrivateSellRequest = (id) =>
   axiosInstance.delete(apiRoute.privateSellUrl.deletePrivateSellRequest, {
     params: { id },
   });
+export const changeSellRequestStatus = (body) =>
+  axiosInstance.put(apiRoute.userSellUrl.updateRequestStatus, body);
 export const deleteSellRequestPermanent = (id) =>
   axiosInstance.delete(apiRoute.userSellUrl.deleteRequestPermanent, {
     data: { id },
