@@ -77,7 +77,7 @@ export default function SignInForm() {
           )}
 
           <Form.Item
-            label={<span className="font-medium text-gray-700">Email address</span>}
+            label={<span className="font-medium text-gray-700">Email</span>}
             name="email"
             rules={[
               { required: true, message: "Please enter your email address." },
