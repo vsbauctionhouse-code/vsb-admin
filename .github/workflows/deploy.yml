@@ -1,0 +1,32 @@
+name: Deploy admin
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          command_timeout: 40m
+          script: |
+            set -e
+            cd /home/vsb/vsb-admin
+            git pull origin main
+            docker build -t vsb-admin .
+            docker rm -f vsb-admin || true
+            docker run -d \
+              --name vsb-admin \
+              --restart unless-stopped \
+              -p 127.0.0.1:8086:80 \
+              vsb-admin
+            sleep 3
+            curl -f -o /dev/null http://localhost:8086
