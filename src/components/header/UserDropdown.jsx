@@ -117,7 +117,7 @@ export default function UserDropdown() {
         <div className="hidden text-left sm:block">
 
           <p className="text-[11px] font-medium leading-4 text-gray-400 dark:text-gray-500">
-            Welcome back 👋
+            Welcome
           </p>
 
           <div className="flex items-center gap-1.5">
